@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudFi — Cloud Gaming Booking | OSEK DEVELOPMENT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Glow Orbs -->
+  <div class="bg-orb orb-purple"></div>
+  <div class="bg-orb orb-blue"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Cloud<span class="accent">Fi</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#status">Track Booking</a>
+        <a href="#book-now" class="btn btn-primary btn-sm">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="badge">NEXT-GEN CLOUD RIG ACCESS</div>
+        <h1 class="hero-title">PLAY WITHOUT <span class="gradient-text">LIMITS.</span></h1>
+        <p class="hero-subtitle">Your Games. Our Power. Your Device.</p>
+        <p class="hero-desc">
+          Book dedicated high-performance cloud gaming sessions on demand. Stream directly to your laptop, low-end PC, tablet, or smartphone with ultra-low latency.
+        </p>
+        <div class="hero-actions">
+          <a href="#book-now" class="btn btn-primary btn-lg">Book Now</a>
+          <a href="#pricing" class="btn btn-glass btn-lg">View Packages</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>RTX-Class</strong> Cloud Rigs</div>
+          <div class="stat-pill"><strong>Instant</strong> Session Codes</div>
+          <div class="stat-pill"><strong>100%</strong> Your Own Device</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / Features -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works &amp; Features</h2>
+          <p>Four simple steps from slot reservation to high-FPS cloud gameplay.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="glass-card feature-card">
+            <div class="step-num">01</div>
+            <h3>Pick Date &amp; Slot</h3>
+            <p>Choose an admin-published time slot and session duration that fits your schedule.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <div class="step-num">02</div>
+            <h3>Pay via bKash</h3>
+            <p>Send the exact package fee via bKash Send Money and upload your Transaction ID &amp; receipt.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <div class="step-num">03</div>
+            <h3>Admin Verification</h3>
+            <p>Our team verifies your payment manually and assigns your dedicated cloud access credentials.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <div class="step-num">04</div>
+            <h3>Play Anywhere</h3>
+            <p>Connect using your unique access code and play heavy AAA titles smoothly on your own device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Session Pricing Packages</h2>
+          <p>Transparent hourly rates in BDT (৳). Every session runs directly on your own hardware.</p>
+        </div>
+        <div class="grid-3" id="pricingGrid">
+          <!-- Populated dynamically from JS so admin edits reflect live -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Payment Section -->
+    <section id="book-now" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Book Your Gaming Session</h2>
+          <p>Step 1: Reserve an available slot. Step 2: Submit your bKash payment proof.</p>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Step 1: Slot Reservation Form -->
+          <div class="glass-card form-card">
+            <h3>1. Reserve Session Slot</h3>
+            <form id="bookingForm" novalidate>
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" placeholder="e.g., Tanvir Ahmed" required />
+              </div>
+
+              <div class="form-group">
+                <label for="custEmail">Email Address *</label>
+                <input type="email" id="custEmail" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bookDate">Select Date *</label>
+                  <input type="date" id="bookDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="bookPackage">Select Package *</label>
+                  <select id="bookPackage" required></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Available Time Slots (Admin Published) *</label>
+                <div id="availableSlotsContainer" class="slots-grid">
+                  <p class="muted-text">Select a date to load published slots.</p>
+                </div>
+                <input type="hidden" id="selectedSlotId" required />
+              </div>
+
+              <div class="price-summary">
+                <span>Total Payable Amount:</span>
+                <strong id="bookingTotalDisplay">৳0</strong>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Confirm Slot &amp; Get Booking ID</button>
+            </form>
+
+            <!-- Booking ID Confirmation Box -->
+            <div id="bookingResultBox" class="result-banner hidden">
+              <h4>Booking Created!</h4>
+              <p>Your Unique Booking ID: <strong id="generatedBookingId" class="copy-badge"></strong></p>
+              <small>Save this ID! Complete the bKash payment on the right to move your booking to verification.</small>
+            </div>
+          </div>
+
+          <!-- Step 2: Manual bKash Payment Submission -->
+          <div class="glass-card form-card">
+            <h3>2. Submit bKash Payment</h3>
+            <div class="bkash-box">
+              <div class="bkash-header">
+                <span class="bkash-tag">bKash Send Money (Personal)</span>
+              </div>
+              <div class="bkash-number-row">
+                <span id="bkashNumberText">01607400190</span>
+                <button type="button" class="btn btn-glass btn-xs" id="copyBkashBtn">Copy</button>
+              </div>
+              <p class="security-note">
+                Security Notice: CloudFi will <strong>NEVER</strong> ask for your bKash PIN or OTP. Only submit your Transaction ID and payment screenshot below.
+              </p>
+            </div>
+
+            <form id="paymentForm" novalidate>
+              <div class="form-group">
+                <label for="payBookingId">Booking ID *</label>
+                <input type="text" id="payBookingId" placeholder="e.g., CF-849201" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="paySender">Sender bKash Number *</label>
+                  <input type="tel" id="paySender" placeholder="01XXXXXXXXX" maxlength="11" required />
+                </div>
+                <div class="form-group">
+                  <label for="payAmount">Amount Sent (৳) *</label>
+                  <input type="number" id="payAmount" placeholder="e.g., 245" min="1" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="payTrxId">bKash Transaction ID (TrxID) *</label>
+                <input type="text" id="payTrxId" placeholder="e.g., 9H7K2L8P1Q" required />
+              </div>
+
+              <div class="form-group">
+                <label for="payScreenshot">Payment Screenshot (Image) *</label>
+                <input type="file" id="payScreenshot" accept="image/*" required />
+              </div>
+
+              <button type="submit" class="btn btn-secondary btn-block">Submit Payment Proof</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Booking Status Tracker -->
+    <section id="status" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Track Booking &amp; Access Code</h2>
+          <p>Enter your Booking ID to check live status and retrieve your gaming credentials once approved.</p>
+        </div>
+
+        <div class="glass-card tracker-card">
+          <form id="statusLookupForm" class="tracker-form">
+            <input type="text" id="lookupBookingId" placeholder="Enter Booking ID (e.g., CF-849201)" required />
+            <button type="submit" class="btn btn-primary">Check Status</button>
+          </form>
+
+          <div id="statusResultContainer" class="status-result hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know before booking your CloudFi rig.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="glass-card faq-item" open>
+            <summary>What devices can I play on?</summary>
+            <p>Every package supports "Play On Your Own Device"—Windows PCs, Macs, Android phones, iPhones, and tablets with a stable internet connection.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>Why do I only see certain dates and times?</summary>
+            <p>To prevent lag and double-booking, CloudFi only displays time slots actively published and verified by our admin team.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>How long does bKash payment verification take?</summary>
+            <p>Once you submit your Transaction ID and screenshot, our admin manually checks the receipt and activates your gaming access code promptly before your slot starts.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>Will CloudFi ever ask for my bKash PIN or OTP?</summary>
+            <p>No. Never share your bKash PIN or OTP with anyone. You only use "Send Money" from your own bKash app to 01607400190 and submit the TrxID.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Cloud<span class="accent">Fi</span></span>
+        </a>
+        <p class="footer-copy">&copy; <span id="currentYear"></span> CloudFi. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Developed by <strong>OSEK DEVELOPMENT</strong></span>
+        <a href="#admin" id="hiddenAdminTrigger" class="dis-link" title="System">Dis</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card">
+      <button type="button" class="modal-close" id="closeAdminLoginBtn">&times;</button>
+      <div class="modal-header">
+        <span class="badge">RESTRICTED ACCESS</span>
+        <h3>CloudFi Admin Portal</h3>
+        <p>Authorized personnel only (`cloudfi911@gmail.com`)</p>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="adminEmailInput">Admin Email</label>
+          <input type="email" id="adminEmailInput" placeholder="cloudfi911@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPasswordInput">Password</label>
+          <input type="password" id="adminPasswordInput" placeholder="Enter Firebase Auth password" required />
+        </div>
+        <div id="adminModeNotice" class="info-banner"></div>
+        <button type="submit" class="btn btn-primary btn-block">Authenticate</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Overlay -->
+  <section id="adminDashboardSection" class="admin-overlay hidden">
+    <div class="container admin-container">
+      <div class="admin-topbar glass-card">
+        <div>
+          <h2>CloudFi Control Center</h2>
+          <small id="adminSessionBadge">Signed in as cloudfi911@gmail.com</small>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn btn-glass btn-sm" id="exitAdminViewBtn">Back to Site</button>
+          <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <!-- KPI Stats -->
+      <div class="grid-4 admin-stats">
+        <div class="glass-card stat-card">
+          <span>Total Bookings</span>
+          <strong id="statTotalBookings">0</strong>
+        </div>
+        <div class="glass-card stat-card">
+          <span>Confirmed Sessions</span>
+          <strong id="statConfirmed">0</strong>
+        </div>
+        <div class="glass-card stat-card">
+          <span>Pending Verification</span>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="glass-card stat-card">
+          <span>Approved Revenue</span>
+          <strong id="statRevenue">৳0</strong>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="tabBookings">Bookings &amp; Payments</button>
+        <button type="button" class="tab-btn" data-tab="tabSlots">Manage Slots</button>
+        <button type="button" class="tab-btn" data-tab="tabPricing">Package Pricing</button>
+        <button type="button" class="tab-btn" data-tab="tabCustomers">Customer Records</button>
+      </div>
+
+      <!-- Tab 1: Bookings & Payment Verification -->
+      <div id="tabBookings" class="tab-panel active glass-card">
+        <h3>Customer Bookings &amp; Payment Verification</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Date &amp; Slot</th>
+                <th>Package</th>
+                <th>bKash Info</th>
+                <th>Status</th>
+                <th>Access Code</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Slot Management -->
+      <div id="tabSlots" class="tab-panel hidden glass-card">
+        <h3>Publish &amp; Manage Booking Slots</h3>
+        <form id="addSlotForm" class="inline-form">
+          <input type="date" id="newSlotDate" required />
+          <input type="text" id="newSlotTime" placeholder="e.g., 08:00 PM - 10:00 PM" required />
+          <button type="submit" class="btn btn-primary">Add Slot</button>
+        </form>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time Window</th>
+                <th>Availability</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminSlotsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Edit Package Prices -->
+      <div id="tabPricing" class="tab-panel hidden glass-card">
+        <h3>Edit Package Prices (BDT ৳)</h3>
+        <div id="adminPricingEditor" class="grid-3"></div>
+      </div>
+
+      <!-- Tab 4: Customer Records -->
+      <div id="tabCustomers" class="tab-panel hidden glass-card">
+        <h3>Customer Directory &amp; History</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Total Bookings</th>
+                <th>Total Spent (Confirmed)</th>
+              </tr>
+            </thead>
+            <tbody id="adminCustomersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private Screenshot Viewer Modal -->
+  <div id="screenshotModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card modal-lg">
+      <button type="button" class="modal-close" id="closeScreenshotBtn">&times;</button>
+      <h3>Payment Proof Verification</h3>
+      <div id="screenshotDetails" class="screenshot-meta"></div>
+      <div class="screenshot-frame">
+        <img id="screenshotPreviewImg" src="" alt="Customer bKash Receipt" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Firebase compat SDKs: load before app.js -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
